@@ -71,7 +71,7 @@ export const translations = {
             "공휴일 API와 FullCalendar 기반 일정 관리 UI를 구현했습니다.",
         },
         {
-          title: PROJECT_NAMES.dopaminetto,
+          title: "도파민또",
           subtitle: "Community MVP",
           description:
             "실시간 위치 동기화, 채팅, 음성 방송을 갖춘 커뮤니티 MVP를 만들었습니다.",
