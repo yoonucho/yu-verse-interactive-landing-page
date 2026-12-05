@@ -9,6 +9,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { PaperLayer } from "./PaperLayer";
 import { PortalCharacter } from "./PortalCharacter";
 import { Star } from "./Star";
+import { useInView } from "../../shared/hooks";
 import { throttle } from "../../shared/lib";
 import { useLanguage } from "../../shared/i18n";
 import styles from "./PaperPortal.module.css";
@@ -19,6 +20,7 @@ import styles from "./PaperPortal.module.css";
  */
 export function PortalScene() {
   const { t } = useLanguage();
+  const { ref: sceneRef, isVisible } = useInView({ threshold: 0.01 });
   const [isExpanded, setIsExpanded] = useState(false);
   const [hasBeenExpanded, setHasBeenExpanded] = useState(false);
   const [layerExpandStates, setLayerExpandStates] = useState<boolean[]>(
@@ -179,8 +181,10 @@ export function PortalScene() {
   }, []);
 
   return (
-    <div className={styles.sceneContainer}>
+    <div ref={sceneRef} className={styles.sceneContainer}>
+      {/* WebGL 컨텍스트는 유지하고, 화면 밖에서만 프레임 갱신을 멈춘다. */}
       <Canvas
+        frameloop={isVisible ? "always" : "demand"}
         className={styles.canvas}
         style={{ pointerEvents: isClosing ? "none" : "auto" }}
         gl={{ alpha: true, antialias: true }}
@@ -313,7 +317,8 @@ export function PortalScene() {
         </Suspense>
 
         {/* Bloom 효과 - 별 구멍 테두리만 빛나게 */}
-        <EffectComposer>
+        {/* 모바일 GPU 비용을 줄이기 위해 후처리의 다중 샘플 안티앨리어싱을 비활성화한다. */}
+        <EffectComposer multisampling={0}>
           <Bloom
             // [강도 조절] 빛이 얼마나 강하게 퍼질지 결정합니다
             intensity={0.9}

@@ -102,7 +102,8 @@ export function VisualScene({
 
           <Environment preset="night" environmentIntensity={0.3} />
 
-          <EffectComposer>
+          {/* 모바일 GPU 비용을 줄이기 위해 후처리의 다중 샘플 안티앨리어싱을 비활성화한다. */}
+          <EffectComposer multisampling={0}>
             <Bloom
               intensity={0.4}
               luminanceThreshold={0.6}
