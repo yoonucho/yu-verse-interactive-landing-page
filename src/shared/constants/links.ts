@@ -3,7 +3,7 @@
  * URL 변경 시 이 파일만 수정하면 됨
  */
 const NOTION_ROOT =
-  "https://www.notion.so/tomorrowcho/0bc8d10633b2481c88bb49ea293d193f";
+  "https://tomorrowcho.notion.site/0bc8d10633b2481c88bb49ea293d193f";
 
 export const LINKS = {
   PORTFOLIO: NOTION_ROOT,
