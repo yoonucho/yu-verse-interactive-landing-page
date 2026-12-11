@@ -4,7 +4,7 @@ export interface KnowledgeEntry {
   aliases: string[];
   tags: string[];
   facts: string[];
-  source: { title: string; url: string };
+  source: { title: string; url: string; checkedAt: string };
   approved: boolean;
 }
 

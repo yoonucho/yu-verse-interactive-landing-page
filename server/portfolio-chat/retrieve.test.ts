@@ -13,6 +13,7 @@ const corpus: KnowledgeEntry[] = [
     source: {
       title: "Dopaminetto portfolio",
       url: "https://tomorrowcho.notion.site/0bc8d10633b2481c88bb49ea293d193f",
+      checkedAt: "2026-12-11",
     },
     approved: true,
   },
@@ -25,6 +26,7 @@ const corpus: KnowledgeEntry[] = [
     source: {
       title: "YU Calendar portfolio",
       url: "https://tomorrowcho.notion.site/0bc8d10633b2481c88bb49ea293d193f",
+      checkedAt: "2026-12-11",
     },
     approved: true,
   },
