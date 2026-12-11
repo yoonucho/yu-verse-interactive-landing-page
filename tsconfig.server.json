@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["server/portfolio-chat/**/*.ts"]
+  "include": ["server/portfolio-chat/**/*.ts", "netlify/functions/**/*.ts"]
 }
